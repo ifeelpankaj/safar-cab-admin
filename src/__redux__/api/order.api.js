@@ -1,10 +1,10 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-const server = import.meta.env.VITE_SERVER || `http://${window.location.hostname}:4000`;
+import { API_BASE_URL } from '../../__constants__/config';
 
 export const orderApi = createApi({
     reducerPath: 'orderApi',
     baseQuery: fetchBaseQuery({
-        baseUrl: `${server}/api/v1/booking`,
+        baseUrl: `${API_BASE_URL}/booking`,
         credentials: 'include',
         prepareHeaders: (headers, { getState }) => {
             const token = getState().auth?.token;
